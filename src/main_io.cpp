@@ -11,8 +11,13 @@ Scale scale0 = Scale(DTPin, SCKPin, scale_offset);
 const int MSPin = 4;
 MasterSwitch msSwitch = MasterSwitch(MSPin);
 
+// RS485 - LCD Screen
+const int DisplayRXPin = 3;
+const int DisplayTXPin = 1;
+EspComm EspRS485 = EspComm(Serial2, DisplayTXPin, DisplayRXPin);
+
 // Main Controller Setup
-String Version = "1.0.2";
+String Version = "1.0.4";
 DispenserController Controller = DispenserController(Version, scale0, msSwitch);
 
 void setup() {
@@ -22,8 +27,12 @@ void setup() {
     
     // Contoller Initialization
     Controller.initialize();
+
+    EspRS485.setup();
+    EspRS485.Comm.println("Hello from Main ESP");
 }
 
 void loop() {
     Controller.update();
+    EspRS485.Comm.println(scale0.read_grams(2));
 }

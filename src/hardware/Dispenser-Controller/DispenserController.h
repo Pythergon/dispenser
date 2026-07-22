@@ -8,7 +8,7 @@ namespace Dispenser {
 
 class DispenserController {
     public:
-        DispenserController(String VERSION, Dispenser::Scale SCALE, Dispenser::MasterSwitch MASTER_SWITCH);
+        DispenserController(String VERSION, Scale SCALE, MasterSwitch MASTER_SWITCH);
         void initialize();
         void update();
     private:
