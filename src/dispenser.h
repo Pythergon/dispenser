@@ -5,5 +5,8 @@
 #include <HX711.h>
 
 #include "hardware/Scale/Scale.h"
+#include "hardware/Master-Switch/MasterSwitch.h"
+#include "hardware/Solenoid/Solenoid.h"
+#include "hardware/Dispenser-Controller/DispenserController.h"
 
 #endif 

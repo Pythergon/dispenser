@@ -1,6 +1,5 @@
 #include "Scale.h"
-
-namespace Dispenser {
+using namespace Dispenser;
 
 Scale::Scale(int dtPin, int sckPin, float scaleOffset):
     DTPin(dtPin),
@@ -32,6 +31,4 @@ float Scale::read_grams(int readings) {
     }
 
     return total_grams / readings;
-}
-
 }
