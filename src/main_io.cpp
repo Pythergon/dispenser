@@ -11,6 +11,12 @@ Scale scale0 = Scale(DTPin, SCKPin, scale_offset);
 const int MSPin = 4;
 MasterSwitch msSwitch = MasterSwitch(MSPin);
 
+// MOSFET - Vibration Motor
+const int MOSFETPin = 22;
+const int Res = 0;
+const int Freq = 0;
+VibrationMotor motor0 = VibrationMotor(MOSFETPin, Freq, Res);
+
 // RS485 - LCD Screen
 const int DisplayRXPin = 3;
 const int DisplayTXPin = 1;
@@ -27,6 +33,9 @@ void setup() {
     
     // Contoller Initialization
     Controller.initialize();
+
+    // Debug Motor
+    motor0.setup();
 
     EspRS485.setup();
     EspRS485.Comm.println("Hello from Main ESP");
