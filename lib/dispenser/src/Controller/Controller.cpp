@@ -11,7 +11,8 @@ Controller::Controller(String version, HardwareSerial& serialcomm):
     }),
     _Motors({
         // Motor(pin)
-        Motor(5)
+        Motor(5),
+        Motor(7)
     }) {}
 
 void Controller::init() {
@@ -19,9 +20,13 @@ void Controller::init() {
     _SerialComm.begin(115200);
     for (int i=0; i<10; i++) { if (!_SerialComm) { delay(100); } else { break; } }
 
+    // Check len of scales and motors
+    if (_Scales.size() != _Motors.size()) { _SerialComm.println("Invalid Initiation, each scale must have it's own motor"); return; }
+
     // Setup Scales
     for (Scale& scale : _Scales) { scale.setup(); }
 
+    // Initiate Master Switch
     _MsSwitch.init();
     
     // Finally tell user we're up and running!
@@ -29,11 +34,8 @@ void Controller::init() {
 }
 
 void Controller::update() {
-    if (_MsSwitch.state()) {
-        for (Scale& scale : _Scales) { _SerialComm.printf("%f | %d\n", scale.read(2), millis()); }
-        for (Motor& motor: _Motors) { 
-            for (int i=0; i<255; i++) { motor.set(i); delay(10); }
-            for (int i=255; i>0; i--) { motor.set(i); delay(10); }
-        }
-    }
+    // Stop iteration if Switch is off
+    if (!(_MsSwitch.state())) { return; }
+
+    // Main Logic goes here
 }
