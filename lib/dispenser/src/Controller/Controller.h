@@ -6,6 +6,7 @@
 #include "MasterSwitch/MsSwitch.h"
 #include "LoadCell/LoadCell.h"
 #include "Motor/Motor.h"
+#include "Actuator/Actuator.h"
 
 namespace Dispenser {
 
@@ -20,6 +21,7 @@ class Controller {
         MasterSwitch _MsSwitch;
         std::vector<Scale> _Scales;
         std::vector<Motor> _Motors;
+        std::vector<Actuator> _Actuators;
 }; 
 
 } // Namespace - Dispenser
